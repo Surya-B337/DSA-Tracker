@@ -408,3 +408,28 @@ class Solution {
         return result;
     }
 }
+/*
+560. Subarray Sum Equals K
+Given an array of integers nums and an integer k, return the total number of subarrays whose sum equals to k.
+A subarray is a contiguous non-empty sequence of elements within an array.*/
+class Solution {
+    public int subarraySum(int[] nums, int k) {
+        int n = nums.length;
+        if (n == 0) return 0;
+        int prefixSum = 0;
+        int count = 0;
+        Map<Integer,Integer> map = new HashMap<>();
+        map.put(0,1);
+        for(int i=0; i < nums.length; i++){
+            prefixSum = prefixSum + nums[i];
+            int diff = prefixSum - k;
+            if(map.containsKey(diff)){
+                // Increment the count, IF the diff already found in the hashmap. 
+                count += map.get(diff);
+            }
+            //Put the sum in the hashmap. 
+            map.put(prefixSum,map.getOrDefault(prefixSum,0)+1);
+        }
+        return count;
+    }
+}
