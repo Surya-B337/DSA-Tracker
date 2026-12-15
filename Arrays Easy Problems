@@ -30,3 +30,33 @@ class Solution {
         return (int) expectedSum - actualSum;
     }
 }
+/*
+Two Arrays Permutation Check
+Solved
+Difficulty: EasyAccuracy: 42.18%Submissions: 463K+Points: 2Average Time: 30m
+Given two arrays a[] and b[] of equal size, the task is to find whether the given arrays are permutation of each other. Two arrays are said to be permutation if both contain the same set of elements, arrangements of elements may be different though.
+Note: If there are repetitions, then counts of repeated elements must also be the same for two arrays to be permutation.*/
+
+class Solution {
+    public boolean checkPermutation(int[] a, int[] b) {
+        // code here
+        int[] sorta = Arrays.copyOf(a, a.length);
+        Arrays.sort(sorta);
+        
+        int[] sortb = Arrays.copyOf(b, b.length);
+        Arrays.sort(sortb);
+        
+        boolean permutation = true;
+        if(sorta.length == sortb.length){
+            for(int i=0; i < sorta.length;i++){
+                // Even the one match of element, makes the element true. Makeit as false.
+                if(sorta[i] != sortb[i]){
+                    permutation = false;
+                }                
+                
+            }    
+        }
+        return permutation;
+        
+    }
+}
