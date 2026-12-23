@@ -531,3 +531,36 @@ class Solution {
         return remove;
     }
 }
+/*
+Two Pointer Problems
+Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k, and nums[i] + nums[j] + nums[k] == 0.
+Notice that the solution set must not contain duplicate triplets.*/
+class Solution {
+    public List<List<Integer>> threeSum(int[] nums) {
+       int n = nums.length;
+       Arrays.sort(nums);
+       List<List<Integer>> result = new ArrayList<>();
+       for(int i=0; i < n-1; i++){
+        if(i == 0 || (i > 0 && nums[i] != nums[i-1])){
+            int low=i+1,high=n-1,target=-nums[i];
+            while(low < high){
+                int currentValue = nums[low] + nums[high];
+                // Check if the low  + high == target value. 
+                if(nums[low] + nums[high] == target){
+                    result.add(Arrays.asList(nums[i],nums[low],nums[high]));
+                    //To avoid duplicates
+                    while(low < high && (nums[low] == nums[low+1])) low++;
+                    while(low < high && (nums[high] == nums[high-1])) high--;
+                    low++;
+                    high--;
+                }else if(currentValue > target){
+                    high--;
+                }else{
+                    low++;
+                }
+            }
+        }
+       }
+       return result;
+    }
+}
