@@ -205,3 +205,25 @@ class Solution {
         return right - left -1;
     }
 }*/
+/*Two Pair Sum
+Given an array arr[] of integers and another integer target. Determine if there exist two distinct indices such that the sum of their elements is equal to the target.
+Examples:
+Input: arr[] = [0, -1, 2, -3, 1], target = -2
+Output: true
+Explanation: arr[3] + arr[4] = -3 + 1 = -2*/
+
+class Solution {
+    boolean twoSum(int arr[], int target) {
+        // code here
+        HashSet<Integer> num = new HashSet<Integer>();
+        for(int i=0; i < arr.length; i++){
+            //Formula to find the pair
+            int need = target - arr[i];
+            if(num.contains(need)){
+                return true;
+            }
+            num.add(arr[i]);
+        }
+        return false;
+    }
+}
